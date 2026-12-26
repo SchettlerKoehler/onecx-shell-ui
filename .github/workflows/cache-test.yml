@@ -1,5 +1,6 @@
 name: cache test
 on:
+  pull_request:
   push:
     branches: ['test/ci-node-modules-cache']
 permissions:
