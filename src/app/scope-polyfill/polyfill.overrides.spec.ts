@@ -75,12 +75,12 @@ describe('scope polyfill DOM overrides', () => {
     expect([result, sheet.texts()[0]]).toEqual([true, both])
   })
 
-  it('given an element, when a class is force toggled off, then false is returned', () => {
-    const [p] = renderParagraphs('<p class="a"></p><p class="a"></p>')
+  it('given an element with the class, when it is force toggled on, then true is returned and it stays styled', () => {
+    const [p] = renderParagraphs('<p class="a"></p>')
 
-    const result = p.classList.toggle('a', false)
+    const result = p.classList.toggle('a', true)
 
-    expect([result, sheet.texts()[0]]).toEqual([false, secondOnly])
+    expect([result, sheet.texts()[0]]).toEqual([true, firstOnly])
   })
 
   it('given a token list without an element, when changed, then no sheet is updated', () => {

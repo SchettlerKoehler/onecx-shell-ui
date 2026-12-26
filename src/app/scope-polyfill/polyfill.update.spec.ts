@@ -69,6 +69,16 @@ describe('scope polyfill updateStyleSheets', () => {
     expect(sheet.texts()).toEqual(['.a:where(0) {color: red;}'])
   })
 
+  it('given a change in a part of the scope without matches, when updated, then the rule is not touched', () => {
+    const app = renderApp('<p class="a"></p><div><span></span></div>')
+    const sheet = createSheet(scopedCss('.a {color: red;}'))
+    jest.spyOn(document, 'styleSheets', 'get').mockReturnValue(asStyleSheetList(sheet))
+
+    updateStyleSheets([classMutation(app.children[1].children[0])])
+
+    expect(sheet.texts()).toEqual(['.a:where(0) {color: red;}'])
+  })
+
   it('given a wrapper added to the body, when updated, then the rule of its scope is applied', () => {
     const app = renderApp('<p class="a"></p>')
     const sheet = createSheet(scopedCss('.a {color: red;}'))
@@ -79,7 +89,7 @@ describe('scope polyfill updateStyleSheets', () => {
     expect(sheet.texts()).toEqual([`.a:where(${firstPath}) {color: red;}`])
   })
 
-  it('given a text node change outside any element, when updated, then the rule selects nothing', () => {
+  it('given a change on the root element outside any scope, when updated, then the rule selects nothing', () => {
     renderApp('<p class="a"></p>')
     const sheet = createSheet(scopedCss('.a {color: red;}'))
     jest.spyOn(document, 'styleSheets', 'get').mockReturnValue(asStyleSheetList(sheet))
@@ -118,6 +128,7 @@ describe('scope polyfill updateStyleSheets', () => {
     const sheet = createSheet(scopedCss('.a {color: red;}'))
     jest.spyOn(document, 'styleSheets', 'get').mockReturnValue(asStyleSheetList(sheet))
     updateStyleSheets([classMutation(renderApp(''))])
+    sheet.insertRule(scopedCss('.b {color: blue;}'), 0)
     updateStyleSheets([classMutation(renderApp(''))])
     const update = jest.spyOn(CssStyleSheetHandler, 'updateScopedSheet')
 

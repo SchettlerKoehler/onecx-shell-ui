@@ -41,11 +41,17 @@ describe('scope polyfill performance mode', () => {
   })
 
   it('given an existing scoped style, when applied, then style rules are wrapped in the scope root', () => {
-    const { sheet } = addStyle(scopedCss(':scope {color: red;} @font-face {font-family: x;}'))
+    const { sheet } = addStyle(
+      scopedCss(':scope {color: red;} @font-face {font-family: x;} @keyframes spin {from {opacity: 1;}}')
+    )
 
     applyPerformancePolyfill()
 
-    expect(sheet.texts()).toEqual([`${wrapper} { & {color: red;}}`, '@font-face {font-family: x;}'])
+    expect(sheet.texts()).toEqual([
+      `${wrapper} { & {color: red;}}`,
+      '@font-face {font-family: x;}',
+      '@keyframes spin {from {opacity: 1;}}'
+    ])
   })
 
   it('given the original css is known, when applied, then the style is replaced at the end of the head', () => {
