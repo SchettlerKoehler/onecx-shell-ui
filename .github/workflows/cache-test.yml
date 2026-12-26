@@ -1,0 +1,12 @@
+name: cache test
+on:
+  push:
+    branches: ['test/ci-node-modules-cache']
+permissions:
+  contents: read
+  packages: read
+jobs:
+  angular:
+    uses: SchettlerKoehler/ci-angular/.github/workflows/angular-build.yml@feat/cache-node-modules
+    with:
+      cacheNodeModules: true
