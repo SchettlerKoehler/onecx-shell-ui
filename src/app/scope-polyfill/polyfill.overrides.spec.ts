@@ -43,6 +43,12 @@ describe('scope polyfill DOM overrides', () => {
     expect([p.getAttribute('class'), sheet.texts()[0]]).toEqual(['a', firstOnly])
   })
 
+  it('given an element with a class, when className is read, then it is returned', () => {
+    const [p] = renderParagraphs('<p class="a"></p>')
+
+    expect(p.className).toBe('a')
+  })
+
   it('given an element, when a class is added, then it is styled at once', () => {
     const [p] = renderParagraphs('<p></p>')
 

@@ -13,7 +13,13 @@ export function overrideHtmlElementClassChanges(onClassChange: ClassChangeListen
 function overrideClassNameSetter(onClassChange: ClassChangeListener) {
   const originalClassNameSetter = (HTMLElement.prototype as any).__lookupSetter__('className')
 
+  const originalClassNameGetter = (HTMLElement.prototype as any).__lookupGetter__('className')
+
+  // The getter has to be defined too: an own property with only a setter hides the inherited getter.
   Object.defineProperty(HTMLElement.prototype, 'className', {
+    get: function () {
+      return originalClassNameGetter.call(this)
+    },
     set: function (val) {
       let result
       if (originalClassNameSetter) {
