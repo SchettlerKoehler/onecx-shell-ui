@@ -10,7 +10,9 @@ describe('shell toast main entry point', () => {
     await import('./shell-toast.component.main' as string)
     await new Promise((resolve) => setTimeout(resolve, 0))
 
-    expect(error).toHaveBeenCalledWith(new Error('remote bootstrap failed'))
+    // Vitest wraps an error thrown by a mock factory and keeps the original as its cause
+    const [logged] = error.mock.calls[0]
+    expect([logged.message, logged.cause?.message]).toContain('remote bootstrap failed')
     error.mockRestore()
   })
 })
